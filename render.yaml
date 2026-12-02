@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: doodle-doodle
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python run_doodle.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.1

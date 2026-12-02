@@ -1,0 +1,2 @@
+# Doodle Doodle! uses only the Python 3.12+ standard library (asyncio, sqlite3, hashlib).
+# No external pip dependencies are required.

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Doodle Doodle! — Cozy Multiplayer Drawing & Guessing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Subtle scattered edge notebook doodles (pointer-events: none) -->
+  <div class="notebook-doodles" aria-hidden="true">
+    <!-- Top left cloud & star -->
+    <svg class="doodle d-tl-1" viewBox="0 0 90 60" width="84" height="56">
+      <path d="M18 44 Q10 44 10 36 Q10 29 17 28 Q20 17 31 17 Q40 17 45 23 Q56 22 59 31 Q62 44 50 44 Z" fill="#FFFDF9" stroke="#C9B8EE" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M72 16 L74 10 L76 16 L82 18 L76 20 L74 26 L72 20 L66 18 Z" fill="#FDF1B8" stroke="#E0C368" stroke-width="1.5"/>
+    </svg>
+    <!-- Top right silly ghost & heart -->
+    <svg class="doodle d-tr-1" viewBox="0 0 80 80" width="70" height="70">
+      <path d="M22 60 L22 36 Q22 18 40 18 Q58 18 58 36 L58 60 L51 54 L45 61 L40 54 L35 61 L29 54 Z" fill="#FFFDF9" stroke="#C9B8EE" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="34" cy="36" r="2.3" fill="#8C7AA8"/><circle cx="46" cy="36" r="2.3" fill="#8C7AA8"/>
+      <path d="M37 42 Q40 45 43 42" fill="none" stroke="#8C7AA8" stroke-width="2" stroke-linecap="round"/>
+      <path d="M14 22 C14 18 19 18 19 22 C19 18 24 18 24 22 C24 26 19 29 19 29 C19 29 14 26 14 22 Z" fill="#FADCE4" stroke="#E29DB0" stroke-width="1.4"/>
+    </svg>
+    <!-- Left margin mushroom & flower -->
+    <svg class="doodle d-ml-1" viewBox="0 0 70 90" width="64" height="82">
+      <path d="M28 45 L28 60 Q28 63 35 63 Q42 63 42 60 L42 45 Z" fill="#FFFDF9" stroke="#C8B9A6" stroke-width="2"/>
+      <path d="M14 46 Q14 24 35 24 Q56 24 56 46 Q45 48 35 48 Q25 48 14 46 Z" fill="#FADCE4" stroke="#E29DB0" stroke-width="2"/>
+      <circle cx="27" cy="34" r="3" fill="#FFFDF9"/><circle cx="41" cy="32" r="2.3" fill="#FFFDF9"/>
+      <circle cx="52" cy="70" r="3.5" fill="#FDF1B8" stroke="#E0C368" stroke-width="1.5"/>
+    </svg>
+    <!-- Right margin tiny frog & sparkles -->
+    <svg class="doodle d-mr-1" viewBox="0 0 80 70" width="72" height="64">
+      <circle cx="28" cy="24" r="6" fill="#D9EAD8" stroke="#9EC29C" stroke-width="2"/>
+      <circle cx="50" cy="24" r="6" fill="#D9EAD8" stroke="#9EC29C" stroke-width="2"/>
+      <ellipse cx="39" cy="39" rx="17" ry="12" fill="#D9EAD8" stroke="#9EC29C" stroke-width="2"/>
+      <circle cx="28" cy="24" r="2" fill="#6D8C6B"/><circle cx="50" cy="24" r="2" fill="#6D8C6B"/>
+      <path d="M33 40 Q39 44 45 40" fill="none" stroke="#6D8C6B" stroke-width="2" stroke-linecap="round"/>
+      <path d="M67 16 L69 11 L71 16 L76 18 L71 20 L69 25 L67 20 L62 18 Z" fill="#FFE8D6" stroke="#E6B28E" stroke-width="1.4"/>
+    </svg>
+    <!-- Bottom left tiny cat & paintbrush -->
+    <svg class="doodle d-bl-1" viewBox="0 0 90 70" width="80" height="62">
+      <path d="M22 34 L19 20 L30 27 Q35 25 40 27 L51 20 L48 34 Q52 44 48 52 Q42 58 35 58 Q28 58 22 52 Q18 44 22 34 Z" fill="#FFFDF9" stroke="#DFB1BE" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="29" cy="40" r="2" fill="#9A7E8B"/><circle cx="41" cy="40" r="2" fill="#9A7E8B"/>
+      <path d="M33 44 Q35 46 37 44" fill="none" stroke="#9A7E8B" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M62 48 L76 26" stroke="#C9B8EE" stroke-width="4" stroke-linecap="round"/>
+      <path d="M74 28 L80 20 Q82 27 77 30 Z" fill="#FADCE4" stroke="#E29DB0" stroke-width="1.5"/>
+    </svg>
+    <!-- Bottom right smiley, pencil & flower -->
+    <svg class="doodle d-br-1" viewBox="0 0 90 70" width="82" height="64">
+      <circle cx="26" cy="40" r="14" fill="#FDF1B8" stroke="#DEC16A" stroke-width="2"/>
+      <circle cx="21" cy="37" r="1.8" fill="#8C7440"/><circle cx="31" cy="37" r="1.8" fill="#8C7440"/>
+      <path d="M21 43 Q26 48 31 43" fill="none" stroke="#8C7440" stroke-width="1.8" stroke-linecap="round"/>
+      <g transform="translate(64, 34) rotate(28)">
+        <rect x="-4" y="-12" width="8" height="20" rx="2.5" fill="#FFE8D6" stroke="#DFAC88" stroke-width="1.8"/>
+        <polygon points="-4,8 4,8 0,15" fill="#FFFDF9" stroke="#DFAC88" stroke-width="1.8"/>
+      </g>
+      <circle cx="52" cy="54" r="3" fill="#FADCE4"/>
+      <circle cx="47" cy="54" r="2.5" fill="#FFFDF9" stroke="#E29DB0" stroke-width="1.2"/>
+      <circle cx="57" cy="54" r="2.5" fill="#FFFDF9" stroke="#E29DB0" stroke-width="1.2"/>
+      <circle cx="52" cy="49" r="2.5" fill="#FFFDF9" stroke="#E29DB0" stroke-width="1.2"/>
+      <circle cx="52" cy="59" r="2.5" fill="#FFFDF9" stroke="#E29DB0" stroke-width="1.2"/>
+    </svg>
+  </div>
+
+  <!-- Top utility header -->
+  <header class="topbar">
+    <button id="brand-home-btn" class="brand-pill" title="Doodle Doodle!">
+      <span class="brand-dot"></span>
+      <span class="brand-text">Doodle Doodle!</span>
+    </button>
+    <div class="topbar-right">
+      <span id="conn-badge" class="conn-badge hidden">
+        <span class="conn-dot"></span>
+        <span id="conn-label">Connected</span>
+      </span>
+      <button id="sound-toggle-btn" class="icon-pill" title="Toggle cozy sound effects" aria-label="Toggle sound effects">
+        <span id="sound-icon">🔊</span>
+        <span class="hide-xs">Sound</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app" class="app-shell"></main>
+
+  <div id="floating-effects" class="floating-effects" aria-hidden="true"></div>
+  <div id="modal-root"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
